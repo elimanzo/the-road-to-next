@@ -1,14 +1,9 @@
 import { initialTickets } from "@/data";
+import { TICKET_ICONS } from "../page";
 
 type TicketPageProps = {
   params: { ticketId: string };
 };
-
-const TICKET_ICONS = {
-  DONE: "✅",
-  IN_PROGRESS: "🚧",
-  OPEN: "🟢",
-} as const;
 
 const TicketPage = async ({ params }: TicketPageProps) => {
   const { ticketId } = await params;
@@ -18,7 +13,7 @@ const TicketPage = async ({ params }: TicketPageProps) => {
   }
   return (
     <div>
-      <div>{TICKET_ICONS[ticket.status]}</div>
+      {TICKET_ICONS[ticket.status]}
       <h2 className="text-lg">{ticket.title}</h2>
       <p className="text-sm">{ticket.content}</p>
     </div>
