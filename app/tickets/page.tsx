@@ -1,3 +1,4 @@
+import clsx from "clsx";
 import Link from "next/link";
 import { initialTickets } from "@/data";
 import { ticketPath } from "@/paths";
@@ -15,7 +16,13 @@ const TicketsPage = () => {
         {initialTickets.map((ticket) => (
           <div key={ticket.id} className="w-full max-w-105 border p-4 rounded">
             <h3 className="text-lg truncate font-semibold">{ticket.title}</h3>
-            <p className="text-sm truncate text-slate-500">{ticket.content}</p>
+            <p
+              className={clsx("text-sm truncate text-slate-500", {
+                "line-through": ticket.status === "DONE",
+              })}
+            >
+              {ticket.content}
+            </p>
             <Link href={ticketPath(ticket.id)} className="text-sm underline">
               View Ticket
             </Link>
