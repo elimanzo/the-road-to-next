@@ -12,7 +12,7 @@ const TicketsPage = () => {
           All your tickets in one place
         </p>
       </div>
-      <div className="flex-1 flex flex-col items-center gap-y-4">
+      <div className="flex-1 flex flex-col items-center gap-y-4 animate-fade-from-top">
         {initialTickets.map((ticket) => (
           <div key={ticket.id} className="w-full max-w-105 border p-4 rounded">
             <h3 className="text-lg truncate font-semibold">{ticket.title}</h3>
