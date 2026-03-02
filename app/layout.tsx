@@ -1,4 +1,5 @@
 import "./globals.css";
+import { LucideKanban } from "lucide-react";
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import Link from "next/link";
@@ -42,7 +43,8 @@ export default function RootLayout({
             href={homePath()}
             className={buttonVariants({ variant: "outline" })}
           >
-            Home
+            <LucideKanban />
+            <h1 className="text-lg font-semibold">TicketBounty</h1>
           </Link>
 
           <Link

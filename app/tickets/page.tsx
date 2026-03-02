@@ -1,13 +1,17 @@
-import clsx from "clsx";
+import {
+  LucideCircleCheck,
+  LucideFileText,
+  LucidePencilLine,
+} from "lucide-react";
 import Link from "next/link";
 import {
   Card,
   CardContent,
-  CardDescription,
   CardFooter,
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { Separator } from "@/components/ui/separator";
 import { initialTickets } from "@/data";
 import { ticketPath } from "@/paths";
 
@@ -63,9 +67,9 @@ export const DocumentIcon = () => (
 );
 
 export const TICKET_ICONS = {
-  DONE: <CheckIcon />,
-  IN_PROGRESS: <PencilIcon />,
-  OPEN: <DocumentIcon />,
+  DONE: <LucideCircleCheck />,
+  IN_PROGRESS: <LucidePencilLine />,
+  OPEN: <LucideFileText />,
 } as const;
 
 const TicketsPage = () => {
@@ -77,11 +81,12 @@ const TicketsPage = () => {
           All your tickets in one place
         </p>
       </div>
+      <Separator />
       <div className="flex-1 flex flex-col items-center gap-y-4 animate-fade-from-top">
         {initialTickets.map((ticket) => (
           <Card key={ticket.id} className="w-full max-w-105">
             <CardHeader>
-              <CardTitle className="flex gap-x-2">
+              <CardTitle className="flex gap-x-2 ">
                 <span>{TICKET_ICONS[ticket.status]}</span>
                 <span className="truncate">{ticket.title}</span>
               </CardTitle>
