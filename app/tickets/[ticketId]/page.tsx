@@ -1,4 +1,8 @@
+import Link from "next/link";
+import { Placeholder } from "@/components/placeholder";
+import { Button } from "@/components/ui/button";
 import { initialTickets } from "@/data";
+import { ticketsPath } from "@/paths";
 import { TICKET_ICONS } from "../page";
 
 type TicketPageProps = {
@@ -9,7 +13,16 @@ const TicketPage = async ({ params }: TicketPageProps) => {
   const { ticketId } = await params;
   const ticket = initialTickets.find((t) => t.id === ticketId);
   if (ticket == null) {
-    return <div>Ticket not found</div>;
+    return (
+      <Placeholder
+        label="Ticket not found"
+        button={
+          <Button asChild variant="outline">
+            <Link href={ticketsPath()}>Go To Tickets</Link>
+          </Button>
+        }
+      />
+    );
   }
   return (
     <div>
