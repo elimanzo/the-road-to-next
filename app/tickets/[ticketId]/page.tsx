@@ -2,8 +2,8 @@ import Link from "next/link";
 import { Placeholder } from "@/components/placeholder";
 import { Button } from "@/components/ui/button";
 import { initialTickets } from "@/data";
+import { TICKET_ICONS } from "@/features/ticket/components/constants";
 import { ticketsPath } from "@/paths";
-import { TICKET_ICONS } from "../page";
 
 type TicketPageProps = {
   params: { ticketId: string };

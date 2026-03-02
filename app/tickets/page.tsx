@@ -1,25 +1,6 @@
-import {
-  LucideCircleCheck,
-  LucideFileText,
-  LucidePencilLine,
-} from "lucide-react";
-import Link from "next/link";
 import { Heading } from "@/components/heading";
-import {
-  Card,
-  CardContent,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+import TicketItem from "@/components/ticket-item";
 import { initialTickets } from "@/data";
-import { ticketPath } from "@/paths";
-
-export const TICKET_ICONS = {
-  DONE: <LucideCircleCheck />,
-  IN_PROGRESS: <LucidePencilLine />,
-  OPEN: <LucideFileText />,
-} as const;
 
 const TicketsPage = () => {
   return (
@@ -27,22 +8,7 @@ const TicketsPage = () => {
       <Heading title="Tickets" description="All your tickets in one place" />
       <div className="flex-1 flex flex-col items-center gap-y-4 animate-fade-from-top">
         {initialTickets.map((ticket) => (
-          <Card key={ticket.id} className="w-full max-w-105">
-            <CardHeader>
-              <CardTitle className="flex gap-x-2 ">
-                <span>{TICKET_ICONS[ticket.status]}</span>
-                <span className="truncate">{ticket.title}</span>
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <span className="line-clamp-3">{ticket.content}</span>
-            </CardContent>
-            <CardFooter>
-              <Link href={ticketPath(ticket.id)} className="text-sm underline">
-                View
-              </Link>
-            </CardFooter>
-          </Card>
+          <TicketItem key={ticket.id} ticket={ticket} />
         ))}
       </div>
     </div>
