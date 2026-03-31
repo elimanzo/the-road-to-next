@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { Placeholder } from "@/components/placeholder";
+import TicketItem from "@/components/ticket-item";
 import { Button } from "@/components/ui/button";
 import { initialTickets } from "@/data";
-import { TICKET_ICONS } from "@/features/ticket/components/constants";
 import { ticketsPath } from "@/paths";
 
 type TicketPageProps = {
@@ -25,10 +25,8 @@ const TicketPage = async ({ params }: TicketPageProps) => {
     );
   }
   return (
-    <div>
-      {TICKET_ICONS[ticket.status]}
-      <h2 className="text-lg">{ticket.title}</h2>
-      <p className="text-sm">{ticket.content}</p>
+    <div className="flex justify-center animate-fade-in-from-top">
+      <TicketItem ticket={ticket} />
     </div>
   );
 };
