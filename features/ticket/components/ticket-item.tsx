@@ -5,8 +5,13 @@ import React from "react";
 import { TICKET_ICONS } from "@/features/ticket/components/constants";
 import { Ticket } from "@/features/ticket/components/type";
 import { ticketPath } from "@/paths";
-import { Button } from "./ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "./ui/card";
+import { Button } from "../../../components/ui/button";
+import {
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+} from "../../../components/ui/card";
 
 type TicketItemProps = {
   ticket: Ticket;
